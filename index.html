@@ -1,679 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="🍼 Baby Poop Guide - A comprehensive Flutter app for monitoring and analyzing baby health through stool analysis. Track your baby's health with secure authentication and modern UI.">
-  <meta name="keywords" content="baby health, stool analysis, baby monitoring, health tracking, Flutter app, baby care">
-  <meta name="author" content="Arken Sarsenov">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://arken.github.io/baby-poop-guide-landing/">
-  <meta property="og:title" content="🍼 Baby Poop Guide - Baby Health Monitoring App">
-  <meta property="og:description" content="Monitor and analyze your baby's health through comprehensive stool analysis. Secure, modern, and easy to use.">
-  <meta property="og:image" content="https://arken.github.io/baby-poop-guide-landing/assets/icon-512.png">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://arken.github.io/baby-poop-guide-landing/">
-  <meta property="twitter:title" content="🍼 Baby Poop Guide - Baby Health Monitoring App">
-  <meta property="twitter:description" content="Monitor and analyze your baby's health through comprehensive stool analysis. Secure, modern, and easy to use.">
-  <meta property="twitter:image" content="https://arken.github.io/baby-poop-guide-landing/assets/icon-512.png">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Baby Poop Guide">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/favicon.png"/>
-
-  <title>🍼 Baby Poop Guide - Baby Health Monitoring</title>
-  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baby Poop Guide — Privacy Policy & Support</title>
+  <meta name="description" content="Privacy Policy and Support information for the Baby Poop Guide mobile app." />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #ffffff; --fg: #0f172a; --muted:#475569; --card:#f8fafc; --accent:#2563eb;
     }
-    
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-    }
-    
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    
-    /* Header */
-    .header {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      padding: 20px 0;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      color: white;
-      text-decoration: none;
-    }
-    
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 30px;
-    }
-    
-    .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      transition: opacity 0.3s ease;
-    }
-    
-    .nav-links a:hover {
-      opacity: 0.8;
-    }
-    
-    /* Hero Section */
-    .hero {
-      padding: 120px 0 80px;
-      text-align: center;
-      color: white;
-    }
-    
-    .hero h1 {
-      font-size: 3.5rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-    
-    .hero p {
-      font-size: 1.3rem;
-      margin-bottom: 40px;
-      opacity: 0.9;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    .cta-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 60px;
-    }
-    
-    .btn {
-      padding: 15px 30px;
-      border: none;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-    
-    .btn-primary {
-      background: white;
-      color: #667eea;
-    }
-    
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-    
-    .btn-secondary {
-      background: transparent;
-      color: white;
-      border: 2px solid white;
-    }
-    
-    .btn-secondary:hover {
-      background: white;
-      color: #667eea;
-    }
-    
-    /* Features Section */
-    .features {
-      background: white;
-      padding: 80px 0;
-    }
-    
-    .section-title {
-      text-align: center;
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: #333;
-    }
-    
-    .section-subtitle {
-      text-align: center;
-      font-size: 1.2rem;
-      color: #666;
-      margin-bottom: 60px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
-      margin-top: 60px;
-    }
-    
-    .feature-card {
-      text-align: center;
-      padding: 40px 20px;
-      border-radius: 20px;
-      background: #f8f9ff;
-      transition: transform 0.3s ease;
-    }
-    
-    .feature-card:hover {
-      transform: translateY(-5px);
-    }
-    
-    .feature-icon {
-      font-size: 3rem;
-      margin-bottom: 20px;
-    }
-    
-    .feature-card h3 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 15px;
-      color: #333;
-    }
-    
-    .feature-card p {
-      color: #666;
-      line-height: 1.6;
-    }
-    
-    /* App Preview */
-    .app-preview {
-      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-      padding: 80px 0;
-      text-align: center;
-      color: white;
-    }
-    
-    .preview-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    
-    .preview-text h2 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-    
-    .preview-text p {
-      font-size: 1.2rem;
-      margin-bottom: 30px;
-      opacity: 0.9;
-    }
-    
-    .app-mockup {
-      background: white;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    }
-    
-    .mockup-screen {
-      background: #f0f0f0;
-      border-radius: 15px;
-      height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      color: #666;
-    }
-    
-    /* Download Section */
-    .download {
-      background: white;
-      padding: 80px 0;
-      text-align: center;
-    }
-    
-    .download-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 40px;
-    }
-    
-    .download-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 25px;
-      background: #333;
-      color: white;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-    
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-    
-    /* Footer */
-    .footer {
-      background: #333;
-      color: white;
-      padding: 60px 0 30px;
-    }
-    
-    .footer-content {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    
-    .footer-section h3 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    
-    .footer-section p,
-    .footer-section a {
-      color: #ccc;
-      text-decoration: none;
-      line-height: 1.6;
-    }
-    
-    .footer-section a:hover {
-      color: white;
-    }
-    
-    .footer-bottom {
-      border-top: 1px solid #555;
-      padding-top: 30px;
-      text-align: center;
-      color: #999;
-    }
-    
-    /* Privacy Modal */
-    .privacy-modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.8);
-      z-index: 10000;
-      overflow-y: auto;
-    }
-    
-    .privacy-content {
-      background: white;
-      margin: 50px auto;
-      padding: 40px;
-      max-width: 700px;
-      border-radius: 15px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      max-height: 80vh;
-      overflow-y: auto;
-    }
-    
-    .privacy-content h2 {
-      color: #333;
-      margin-bottom: 20px;
-    }
-    
-    .privacy-content h3 {
-      color: #667eea;
-      margin: 30px 0 15px 0;
-    }
-    
-    .privacy-content ul {
-      margin: 15px 0;
-      padding-left: 20px;
-    }
-    
-    .privacy-content li {
-      margin: 8px 0;
-    }
-    
-    .privacy-content a {
-      color: #667eea;
-      text-decoration: none;
-    }
-    
-    .privacy-content a:hover {
-      text-decoration: underline;
-    }
-    
-    .close-btn {
-      background: #667eea;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      float: right;
-      margin-top: 20px;
-    }
-    
-    .close-btn:hover {
-      background: #5a6fd8;
-    }
-    
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-      
-      .hero p {
-        font-size: 1.1rem;
-      }
-      
-      .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-      }
-      
-      .preview-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      
-      .nav-links {
-        display: none;
-      }
-      
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    html,body { margin:0; padding:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color:var(--fg); background:var(--bg); }
+    header { padding:48px 24px 16px; background: linear-gradient(180deg, #eef2ff, #fff 60%); border-bottom:1px solid #e2e8f0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px 60px; }
+    h1 { font-size: clamp(28px, 3vw, 40px); margin: 0 0 8px; }
+    h2 { margin-top: 40px; font-size: 24px; }
+    h3 { margin-top: 24px; font-size: 18px; }
+    p, li { line-height: 1.65; color: var(--muted); }
+    .card { background: var(--card); border:1px solid #e2e8f0; border-radius:16px; padding:20px; }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { display:flex; gap:16px; flex-wrap: wrap; margin-top: 8px; }
+    nav a { background:#e2e8f0; color:#0f172a; padding:8px 12px; border-radius:999px; font-weight:600; }
+    footer { border-top:1px solid #e2e8f0; padding:24px; font-size:14px; color:var(--muted); }
+    .lang-note { font-size: 14px; margin-top: 6px; }
+    .list-tight li { margin: 6px 0; }
+    .callout { border-left:4px solid #2563eb; background:#eff6ff; padding:10px 12px; border-radius:8px; }
   </style>
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <nav class="nav container">
-      <a href="#" class="logo">🍼 Baby Poop Guide</a>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#download">Download</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#privacy" onclick="showPrivacy()">Privacy</a></li>
-      </ul>
-    </nav>
+  <header>
+    <div class="container">
+      <h1>Baby Poop Guide — Privacy Policy & Support</h1>
+      <p class="muted">Effective date: <strong>September 10, 2025</strong></p>
+      <nav>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#data-summary">App Store Data Summary</a>
+        <a href="#third-parties">Third-Party Services</a>
+        <a href="#security">Security</a>
+        <a href="#child-privacy">Children’s Privacy</a>
+        <a href="#support">Support</a>
+      </nav>
+      <p class="lang-note">Developer: <strong>Arken Sarsenov</strong> • Contact: <a href="mailto:Arken.sarsenov@gmail.com">Arken.sarsenov@gmail.com</a></p>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <h1>🍼 Baby Poop Guide</h1>
-      <p>Monitor and analyze your baby's health through comprehensive stool analysis. Secure, modern, and easy to use.</p>
-      <div class="cta-buttons">
-        <a href="#download" class="btn btn-primary">Download App</a>
-        <a href="#features" class="btn btn-secondary">Learn More</a>
-      </div>
-    </div>
-  </section>
+  <main class="container">
+    <section id="privacy" class="card">
+      <h2>Privacy Policy</h2>
+      <p>“Baby Poop Guide” (the “App”) helps parents and caregivers log, analyze, and understand their baby’s stool patterns. This Privacy Policy explains what information we collect, how we use it, and your choices. By using the App, you agree to this Policy.</p>
 
-  <!-- Features Section -->
-  <section class="features" id="features">
-    <div class="container">
-      <h2 class="section-title">Why Choose Baby Poop Guide?</h2>
-      <p class="section-subtitle">Comprehensive health monitoring designed specifically for parents who want the best for their baby</p>
-      
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🔐</div>
-          <h3>Secure Authentication</h3>
-          <p>Your baby's health data is protected with enterprise-grade security through Supabase authentication.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">📸</div>
-          <h3>Image Analysis</h3>
-          <p>Advanced image processing technology to analyze and categorize your baby's stool patterns.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Health Monitoring</h3>
-          <p>Track trends and patterns over time with comprehensive health reports and analytics.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>Modern UI</h3>
-          <p>Beautiful, intuitive interface designed with Material Design 3 principles for the best user experience.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">📱</div>
-          <h3>Cross-Platform</h3>
-          <p>Available on Android, iOS, Web, and Desktop. Your data syncs across all devices.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3>Privacy First</h3>
-          <p>Your data stays private. We never share your baby's health information with third parties.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      <h3>Information We Collect</h3>
+      <p><strong>We do not store any personal or sensitive data on our servers.</strong> All content (photos, notes, analysis results) remains on your device. Only minimal information is used for authentication and analysis processing:</p>
+      <ul class="list-tight">
+        <li><strong>Authentication:</strong> your email address and an app-specific ID managed by Supabase, used solely to let you sign in.</li>
+        <li><strong>Analysis Processing:</strong> when you request an analysis, the selected photo is securely transmitted to OpenAI for interpretation. The image is processed transiently and not retained.</li>
+      </ul>
 
-  <!-- App Preview Section -->
-  <section class="app-preview">
-    <div class="container">
-      <div class="preview-content">
-        <div class="preview-text">
-          <h2>Track Your Baby's Health Journey</h2>
-          <p>Our comprehensive analysis system helps you understand your baby's health patterns through detailed stool analysis, trend tracking, and personalized insights.</p>
-          <a href="#download" class="btn btn-primary">Get Started Today</a>
-        </div>
-        <div class="app-mockup">
-          <div class="mockup-screen">
-            📱 App Preview Coming Soon
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <h3>How We Use Information</h3>
+      <ul class="list-tight">
+        <li>Authenticate your account (via Supabase).</li>
+        <li>Provide on‑demand stool photo analysis using OpenAI.</li>
+        <li>Respond to support requests.</li>
+      </ul>
 
-  <!-- Download Section -->
-  <section class="download" id="download">
-    <div class="container">
-      <h2 class="section-title">Download Baby Poop Guide</h2>
-      <p class="section-subtitle">Available on all major platforms</p>
-      
-      <div class="download-buttons">
-        <a href="#" class="download-btn">
-          <span>📱</span>
-          <span>Download for Android</span>
-        </a>
-        <a href="#" class="download-btn">
-          <span>🍎</span>
-          <span>Download for iOS</span>
-        </a>
-        <a href="#" class="download-btn">
-          <span>🌐</span>
-          <span>Use Web Version</span>
-        </a>
-      </div>
-    </div>
-  </section>
+      <h3>Where Data Is Processed & Stored</h3>
+      <p>All data is stored locally on your phone. Supabase stores only your authentication credentials (email, user ID). Analysis requests are sent securely to OpenAI and not stored afterwards.</p>
 
-  <!-- Footer -->
-  <footer class="footer" id="contact">
+      <h3>No Advertising Tracking</h3>
+      <p>We do <strong>not</strong> track you across other companies’ apps or websites, and we do <strong>not</strong> show third-party ads.</p>
+    </section>
+
+    <section id="data-summary" class="card">
+      <h2>App Store Data Summary</h2>
+      <ul class="list-tight">
+        <li><strong>Data Not Collected:</strong> User content (photos, notes, analysis results) is never collected or stored by us.</li>
+        <li><strong>Data Linked to You (minimal):</strong> email and user ID for authentication.</li>
+        <li><strong>Transient Processing:</strong> photos are briefly processed by OpenAI only for generating analysis results.</li>
+        <li><strong>Tracking:</strong> None.</li>
+      </ul>
+    </section>
+
+    <section id="third-parties" class="card">
+      <h2>Third-Party Services</h2>
+      <ul class="list-tight">
+        <li><strong>Apple</strong> — app distribution and in‑app purchases (if enabled).</li>
+        <li><strong>Supabase</strong> — authentication only (email, user ID).</li>
+        <li><strong>OpenAI (Vision)</strong> — transient processing of stool photos for analysis; images are not stored.</li>
+      </ul>
+    </section>
+
+    <section id="security" class="card">
+      <h2>Security</h2>
+      <p>We use encryption in transit (HTTPS). Since we do not store data, risks are minimized, but always use secure device practices (screen lock, backups, etc.).</p>
+    </section>
+
+    <section id="child-privacy" class="card">
+      <h2>Children’s Privacy</h2>
+      <p>The App is intended for use by parents or guardians on behalf of their child. We do not knowingly collect information directly from children. If you believe a child has provided personal data to us, contact support and we will assist.</p>
+      <p class="callout"><strong>Medical Disclaimer:</strong> The App provides informational, non‑diagnostic guidance only and is not a substitute for professional medical advice. Always consult a pediatrician for medical concerns.</p>
+    </section>
+
+    <section id="support" class="card">
+      <h2>Support</h2>
+      <p>We’re here to help.</p>
+      <ul class="list-tight">
+        <li><strong>Email:</strong> <a href="mailto:Arken.sarsenov@gmail.com">Arken.sarsenov@gmail.com</a></li>
+        <li><strong>Common Issues:</strong> sign‑in problems, analysis not loading.</li>
+        <li><strong>Refunds:</strong> Managed by Apple. See your purchase history in the App Store and request a refund if eligible.</li>
+      </ul>
+    </section>
+
+    <section id="updates" class="card">
+      <h2>Policy Updates</h2>
+      <p>We may update this Policy to reflect changes to the App or legal requirements. We will revise the “Effective date” and, where required, provide additional notice.</p>
+    </section>
+  </main>
+
+  <footer>
     <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>🍼 Baby Poop Guide</h3>
-          <p>Comprehensive baby health monitoring through advanced stool analysis. Built with love for parents who care.</p>
-        </div>
-        
-        <div class="footer-section">
-          <h3>Support</h3>
-          <p>Need help? We're here for you!</p>
-          <p><a href="mailto:arken.sarsenov@gmail.com">arken.sarsenov@gmail.com</a></p>
-        </div>
-        
-        <div class="footer-section">
-          <h3>Legal</h3>
-          <p><a href="#privacy" onclick="showPrivacy()">Privacy Policy</a></p>
-          <p><a href="mailto:arken.sarsenov@gmail.com">Contact Support</a></p>
-        </div>
-        
-        <div class="footer-section">
-          <h3>Developer</h3>
-          <p>Created by Arken Sarsenov</p>
-          <p>Built with Flutter & ❤️</p>
-        </div>
-      </div>
-      
-      <div class="footer-bottom">
-        <p>&copy; 2024 Baby Poop Guide. All rights reserved.</p>
-      </div>
+      <div>© <span id="y"></span> Arken Sarsenov • <a href="mailto:Arken.sarsenov@gmail.com">Arken.sarsenov@gmail.com</a></div>
     </div>
   </footer>
-
-  <!-- Privacy Modal -->
-  <div id="privacy-modal" class="privacy-modal">
-    <div class="privacy-content">
-      <h2>Privacy Policy</h2>
-      <p><strong>Last updated:</strong> <span id="privacy-date"></span></p>
-      
-      <h3>Information We Collect</h3>
-      <p>Baby Poop Guide collects and processes the following types of information:</p>
-      <ul>
-        <li><strong>Health Data:</strong> Stool analysis data, photos, and health monitoring information you choose to input</li>
-        <li><strong>Account Information:</strong> Email address and authentication data through Supabase</li>
-        <li><strong>Usage Data:</strong> App usage patterns and preferences to improve functionality</li>
-      </ul>
-      
-      <h3>How We Use Your Information</h3>
-      <ul>
-        <li>Provide health monitoring and analysis services</li>
-        <li>Generate health reports and trends</li>
-        <li>Improve app functionality and user experience</li>
-        <li>Provide customer support</li>
-      </ul>
-      
-      <h3>Data Security</h3>
-      <p>Your data is secured using industry-standard encryption and stored securely through Supabase. We implement appropriate technical and organizational measures to protect your personal information.</p>
-      
-      <h3>Data Sharing</h3>
-      <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as required by law.</p>
-      
-      <h3>Your Rights</h3>
-      <p>You have the right to access, update, or delete your personal information. You can contact us at <a href="mailto:arken.sarsenov@gmail.com">arken.sarsenov@gmail.com</a> for any privacy-related requests.</p>
-      
-      <h3>Children's Privacy</h3>
-      <p>Our app is designed for parents to monitor their baby's health. We do not knowingly collect personal information from children under 13. If you believe we have collected such information, please contact us immediately.</p>
-      
-      <h3>Changes to This Policy</h3>
-      <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.</p>
-      
-      <h3>Contact Us</h3>
-      <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-      <p><strong>Email:</strong> <a href="mailto:arken.sarsenov@gmail.com">arken.sarsenov@gmail.com</a></p>
-      
-      <button class="close-btn" onclick="hidePrivacy()">Close</button>
-    </div>
-  </div>
-
-  <script>
-    // Set privacy policy date
-    document.getElementById('privacy-date').textContent = new Date().toLocaleDateString();
-    
-    // Show privacy modal
-    function showPrivacy() {
-      document.getElementById('privacy-modal').style.display = 'block';
-      document.body.style.overflow = 'hidden';
-    }
-    
-    // Hide privacy modal
-    function hidePrivacy() {
-      document.getElementById('privacy-modal').style.display = 'none';
-      document.body.style.overflow = 'auto';
-    }
-    
-    // Close modal when clicking outside
-    document.getElementById('privacy-modal').addEventListener('click', function(e) {
-      if (e.target === this) {
-        hidePrivacy();
-      }
-    });
-    
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      });
-    });
-    
-    // Add scroll effect to header
-    window.addEventListener('scroll', function() {
-      const header = document.querySelector('.header');
-      if (window.scrollY > 100) {
-        header.style.background = 'rgba(255, 255, 255, 0.95)';
-        header.style.backdropFilter = 'blur(20px)';
-      } else {
-        header.style.background = 'rgba(255, 255, 255, 0.1)';
-        header.style.backdropFilter = 'blur(10px)';
-      }
-    });
-  </script>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
